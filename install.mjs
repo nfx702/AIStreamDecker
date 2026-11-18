@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 process.umask(0o077);
 const HOME = os.homedir();
 const dir = path.dirname(fileURLToPath(import.meta.url));
-const node = process.execPath;
+const node = fs.existsSync('/opt/homebrew/bin/node') ? '/opt/homebrew/bin/node' : process.execPath; // stabiler Link statt Cellar-Pfad, der nach brew upgrade verschwindet
 const uninstall = process.argv.includes('--uninstall');
 const gpt = process.argv.includes('--gpt');
 const logDir = path.join(HOME, '.ai-deck');
